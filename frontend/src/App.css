@@ -1,0 +1,349 @@
+/* Reset & Base */
+:root {
+  --bg-dark: #000000;
+  --bg-panel: #0a0a0a;
+  --accent: #00FFFF; /* Cyan color from image */
+  --text-main: #e0e0e0;
+  --text-dim: #666;
+  --sidebar-width: 280px;
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: 'Courier New', Courier, monospace; /* Techy font */
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  background-color: var(--bg-panel);
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative; 
+  z-index: 100; /* Ensure it stays above the canvas background */
+  flex-shrink: 0;
+}
+
+.sidebar.open {
+  width: var(--sidebar-width);
+  opacity: 1;
+}
+
+.sidebar.closed {
+  width: 0;
+  opacity: 0;
+  visibility: hidden;
+  border-right: none;
+}
+
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  color: var(--accent);
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.sidebar-content {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.control-group {
+  margin-bottom: 30px;
+}
+
+.control-group h3 {
+  color: var(--accent);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.item {
+  padding: 10px;
+  background: #111;
+  margin-bottom: 5px;
+  border: 1px solid #222;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.item:hover {
+  border-color: var(--accent);
+}
+
+.action-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.action-btn:hover {
+  background: var(--accent);
+  color: black;
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+}
+
+.canvas-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating Menu Button (when sidebar is closed) */
+.floating-toggle {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 999; /* Above canvas */
+  background: rgba(0,0,0,0.8);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Bottom Text Overlay */
+.overlay-text {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  text-align: right;
+  pointer-events: none; /* Let clicks pass through to 3D canvas */
+}
+
+.overlay-text h3 {
+  color: var(--accent);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.overlay-text p {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 5px;
+}
+/* Search Bar styling */
+.search-container {
+  padding: 0 0 15px 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #333;
+}
+
+.search-input {
+  width: 100%;
+  background: #111;
+  border: 1px solid #333;
+  color: var(--accent);
+  padding: 8px;
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+
+/* Draggable Items Grid */
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.draggable-item {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.draggable-item:hover {
+  border-color: var(--accent);
+  background: #1a1a1a;
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+}
+
+.icon-label {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #aaa;
+  text-align: center;
+}
+/* Add to App.css */
+.mode-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #222;
+  border-radius: 6px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px;
+  background: #111;
+  border: 1px solid #333;
+  color: #888;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.8rem;
+}
+
+.mode-btn.active {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: #00ffff;
+  color: #00ffff;
+}
+/* Add to App.css */
+
+.wire-controls {
+  margin-top: 15px;
+  padding: 12px;
+  background: #1a1a1a;
+  border-radius: 6px;
+  border: 1px solid #333;
+}
+
+.wire-title {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #888;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.wire-swatches {
+  display: flex;
+  gap: 12px;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #333;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+.swatch:hover {
+  transform: scale(1.15);
+  border-color: #666;
+}
+
+.swatch.active {
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Swatch Colors */
+.swatch.white { background: #e0e0e0; }
+.swatch.red { background: #d00000; }
+.swatch.striped { 
+  background: repeating-linear-gradient(
+    -45deg,
+    #d00000,
+    #d00000 5px,
+    #e0e0e0 5px,
+    #e0e0e0 10px
+  ); 
+}
+/* Add/Update in App.css */
+.delete-btn {
+  background-color: #330000;
+  color: #ff4444;
+  border: 1px solid #ff4444;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  width: 100%;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #550000;
+}
+
+.swatch.dashed { 
+  background: repeating-linear-gradient(
+    90deg,
+    #fff,
+    #fff 5px,
+    #333 5px,
+    #333 10px
+  ); 
+}

@@ -1,0 +1,53 @@
+/* src/LoginPage.css */
+.login-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0;
+}
+
+.auth-box {
+  z-index: 10;
+  background: rgba(10, 10, 10, 0.85);
+  padding: 40px;
+  border: 1px solid #333;
+  border-left: 5px solid #00ffff;
+  width: 350px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.glitch-text {
+  color: #00ffff;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; font-size: 0.7rem; color: #666; margin-bottom: 5px; }
+.input-group input {
+  width: 100%; padding: 10px; background: #000; border: 1px solid #333; color: white;
+}
+.input-group input:focus { border-color: #00ffff; outline: none; }
+
+.cyber-btn {
+  width: 100%; padding: 12px; background: #00ffff; border: none; font-weight: bold; cursor: pointer;
+  margin-top: 10px; text-transform: uppercase; letter-spacing: 1px;
+}
+.cyber-btn:hover { background: white; box-shadow: 0 0 15px #00ffff; }
+
+.switch-mode {
+  text-align: center; color: #888; font-size: 0.8rem; margin-top: 20px; cursor: pointer;
+}
+.switch-mode:hover { color: white; }
+.error-msg { color: #ff3333; font-size: 0.8rem; margin-bottom: 10px; }
